@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لهيب — Lahib Candles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0D0802;
+  --bg2:#1C1208;
+  --bg3:#2A1A08;
+  --gold:#C8A96E;
+  --gold-dark:#8B6914;
+  --gold-light:#EDD9A3;
+  --gold-pale:rgba(200,169,110,0.12);
+  --muted:#7A6545;
+  --text:#F5ECD8;
+  --text2:#C4A97A;
+  --flame:#E8613A;
+  --border:rgba(200,169,110,0.18);
+  --border2:rgba(200,169,110,0.38);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+
+#cursor{position:fixed;width:22px;height:30px;pointer-events:none;z-index:99999;transform:translate(-50%,-60%);}
+
+#lang-btn{position:fixed;top:1.2rem;right:1.5rem;z-index:9000;background:var(--gold-pale);border:1px solid var(--border2);color:var(--gold-light);font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:600;padding:7px 18px;border-radius:20px;cursor:none;transition:all .3s;letter-spacing:1px;}
+#lang-btn:hover{background:var(--gold);color:var(--bg);}
+
+/* HERO */
+#hero{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#3A2010 0%,#1C1208 55%,#0A0601 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:2rem;}
+.sparks{position:absolute;inset:0;pointer-events:none;}
+.spark{position:absolute;border-radius:50%;opacity:0;animation:spark-up var(--d,4s) var(--dl,0s) infinite ease-in;}
+@keyframes spark-up{0%{opacity:0;transform:translateY(0) scale(1);}15%{opacity:.9;}85%{opacity:.2;}100%{opacity:0;transform:translateY(-100px) translateX(var(--dx,0px)) scale(.2);}}
+.big-candle{font-size:5.5rem;display:block;margin-bottom:1rem;animation:flicker 1.8s infinite alternate;filter:drop-shadow(0 0 30px #E8613A);}
+@keyframes flicker{0%{filter:drop-shadow(0 0 20px #E8613A) drop-shadow(0 0 50px #C8A96E);transform:scale(1) rotate(-.5deg);}100%{filter:drop-shadow(0 0 40px #FF8C42) drop-shadow(0 0 80px #E8613A55);transform:scale(1.04) rotate(.5deg);}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,7rem);color:var(--gold-light);letter-spacing:6px;line-height:.95;animation:fadeUp 1s .1s both;}
+.hero-en{font-size:clamp(.8rem,2vw,1.1rem);color:var(--muted);letter-spacing:4px;font-weight:300;margin:.4rem 0 1.2rem;animation:fadeUp 1s .25s both;}
+.hero-line{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:.8rem auto 1.4rem;animation:fadeUp 1s .35s both;}
+.hero-desc{font-size:clamp(.95rem,2.5vw,1.15rem);color:var(--text2);max-width:460px;line-height:1.9;margin-bottom:2.8rem;animation:fadeUp 1s .45s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp 1s .6s both;}
+.btn-primary{padding:14px 38px;border-radius:50px;background:linear-gradient(135deg,var(--gold),#A07830);color:var(--bg);font-family:'Cairo',sans-serif;font-weight:700;font-size:1rem;border:none;cursor:none;letter-spacing:.5px;transition:all .3s;box-shadow:0 4px 25px rgba(200,169,110,.45);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(200,169,110,.7);}
+.btn-secondary{padding:14px 38px;border-radius:50px;background:transparent;color:var(--gold-light);font-family:'Cairo',sans-serif;font-weight:600;font-size:1rem;border:1px solid var(--border2);cursor:none;letter-spacing:.5px;transition:all .3s;}
+.btn-secondary:hover{background:var(--gold-pale);border-color:var(--gold);}
+.scroll-arrow{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.75rem;letter-spacing:3px;animation:bob 2s infinite;}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+/* SECTIONS */
+.section{padding:5rem 1.5rem;max-width:1080px;margin:0 auto;}
+.sec-wrap-dark{background:var(--bg);}
+.sec-wrap-mid{background:var(--bg2);}
+.sec-label{font-size:.7rem;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.6rem);color:var(--gold-light);margin-bottom:.8rem;}
+.sec-sub{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:480px;}
+.gold-line{width:55px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:1.2rem 0 2rem;}
+
+/* CHOICES */
+.choices-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:.5rem;}
+@media(max-width:580px){.choices-grid{grid-template-columns:1fr;}}
+.choice-card{border:1px solid var(--border);border-radius:22px;padding:2.5rem 1.8rem;text-align:center;cursor:none;background:var(--bg3);transition:all .4s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:hidden;}
+.choice-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(200,169,110,.07),transparent 70%);opacity:0;transition:opacity .3s;}
+.choice-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 55px rgba(200,169,110,.18);}
+.choice-card:hover::after{opacity:1;}
+.ch-icon{font-size:3.5rem;display:block;margin-bottom:1rem;}
+.ch-title{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold-light);margin-bottom:.4rem;}
+.ch-sub{font-size:.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:.7rem;}
+.ch-desc{color:var(--muted);font-size:.85rem;line-height:1.7;margin-bottom:1.2rem;}
+.ch-btn{display:inline-block;padding:9px 26px;border:1px solid var(--gold);border-radius:20px;color:var(--gold);font-size:.82rem;font-weight:600;transition:all .3s;cursor:none;background:transparent;font-family:'Cairo',sans-serif;}
+.choice-card:hover .ch-btn{background:var(--gold);color:var(--bg);}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin-top:.5rem;}
+.p-card{background:var(--bg2);border-radius:18px;border:1px solid var(--border);overflow:hidden;transition:all .35s;cursor:none;}
+.p-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(200,169,110,.15);border-color:var(--gold);}
+.p-img-wrap{overflow:hidden;height:190px;}
+.p-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.p-card:hover .p-img{transform:scale(1.05);}
+.p-body{padding:1.1rem;}
+.p-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold-light);margin-bottom:2px;}
+.p-name-en{font-size:.65rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:.5rem;}
+.p-desc{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;}
+.p-foot{display:flex;align-items:center;justify-content:space-between;}
+.p-price{font-size:1rem;font-weight:700;color:var(--gold);}
+.add-btn{padding:8px 16px;background:var(--gold);border:none;border-radius:10px;color:var(--bg);font-family:'Cairo',sans-serif;font-weight:700;font-size:.8rem;cursor:none;transition:all .2s;}
+.add-btn:hover{background:var(--gold-light);transform:scale(1.06);}
+
+/* BUILDER */
+.builder-progress{display:flex;align-items:center;gap:6px;margin:1.5rem 0 2.5rem;flex-wrap:wrap;}
+.bp-dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--muted);transition:all .3s;flex-shrink:0;}
+.bp-dot.active{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700;}
+.bp-dot.done{background:rgba(200,169,110,.2);color:var(--gold);border-color:var(--gold);}
+.bp-lbl{font-size:.72rem;color:var(--muted);white-space:nowrap;margin-left:5px;}
+.bp-lbl.active{color:var(--gold);}
+.bp-sep{width:20px;height:1px;background:var(--border2);}
+.b-step{display:none;animation:stepIn .35s ease;}
+.b-step.active{display:block;}
+@keyframes stepIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+.b-step-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--gold-light);margin-bottom:.3rem;}
+.b-step-sub{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;}
+.opts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.opt-card{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:.9rem;text-align:center;cursor:none;transition:all .3s;}
+.opt-card:hover,.opt-card.sel{border-color:var(--gold);background:rgba(200,169,110,.09);transform:translateY(-3px);}
+.opt-card.sel{box-shadow:0 0 0 2px var(--gold);}
+.opt-img{width:100%;height:105px;object-fit:cover;border-radius:9px;margin-bottom:.6rem;display:block;}
+.opt-name{font-size:.82rem;color:var(--gold-light);font-weight:500;}
+.opt-price{font-size:.72rem;color:var(--muted);margin-top:3px;}
+.colors-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.c-swatch{width:44px;height:44px;border-radius:50%;cursor:none;border:3px solid transparent;transition:all .3s;position:relative;}
+.c-swatch:hover,.c-swatch.sel{border-color:var(--gold);transform:scale(1.25);}
+.c-swatch::after{content:attr(data-lbl);position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--muted);white-space:nowrap;font-family:'Cairo',sans-serif;}
+.b-nav{display:flex;gap:12px;margin-top:2rem;align-items:center;}
+.btn-prev{padding:11px 26px;border-radius:30px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:'Cairo',sans-serif;font-size:.88rem;cursor:none;transition:all .2s;}
+.btn-prev:hover{border-color:var(--gold);color:var(--gold);}
+.btn-next{padding:11px 26px;border-radius:30px;background:var(--gold);border:none;color:var(--bg);font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;cursor:none;transition:all .2s;}
+.btn-next:hover{background:var(--gold-light);}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+@media(max-width:580px){.summary-grid{grid-template-columns:1fr;}}
+.price-box{background:rgba(200,169,110,.08);border:1px solid var(--border);border-radius:14px;padding:1.3rem;}
+.pr{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:.45rem;}
+.pr.total{font-size:1.05rem;color:var(--gold-light);font-weight:700;border-top:1px solid var(--border);padding-top:.7rem;margin-top:.5rem;}
+.preview-box{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;}
+.prev-img{width:140px;height:170px;object-fit:cover;border-radius:10px;margin:0 auto .8rem;display:block;}
+.prev-color{width:28px;height:28px;border-radius:50%;margin:.5rem auto;border:2px solid var(--border2);}
+.btn-add-cart{width:100%;padding:14px;margin-top:1rem;background:linear-gradient(135deg,var(--gold),#A07830);border:none;border-radius:12px;font-family:'Cairo',sans-serif;font-weight:700;font-size:.95rem;color:var(--bg);cursor:none;transition:all .3s;}
+.btn-add-cart:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(200,169,110,.4);}
+
+/* CART */
+#cart-btn{position:fixed;bottom:2rem;left:2rem;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8B6914);border:none;cursor:none;z-index:8000;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 6px 28px rgba(200,169,110,.5);transition:all .3s;}
+#cart-btn:hover{transform:scale(1.12) translateY(-3px);box-shadow:0 12px 40px rgba(200,169,110,.7);}
+#cart-badge{position:absolute;top:-3px;right:-3px;width:21px;height:21px;background:#E8613A;border-radius:50%;font-size:.65rem;color:#fff;font-weight:700;display:none;align-items:center;justify-content:center;}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:8500;display:none;}
+#overlay.on{display:block;}
+#cart-panel{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-radius:22px 22px 0 0;border-top:1px solid var(--border);padding:1.8rem;z-index:9000;max-height:72vh;overflow-y:auto;transform:translateY(100%);transition:transform .4s cubic-bezier(.175,.885,.32,1.275);}
+#cart-panel.open{transform:translateY(0);}
+.cart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;}
+.cart-ttl{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold-light);}
+.close-x{background:none;border:none;font-size:1.4rem;cursor:none;color:var(--muted);}
+.close-x:hover{color:var(--gold);}
+.ci-row{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.ci-img{width:56px;height:56px;object-fit:cover;border-radius:9px;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-size:.85rem;color:var(--text);font-weight:500;}
+.ci-price{font-size:.8rem;color:var(--gold);margin-top:2px;}
+.ci-rm{background:none;border:none;color:var(--muted);cursor:none;font-size:1rem;}
+.ci-rm:hover{color:var(--flame);}
+.cart-empty-msg{text-align:center;color:var(--muted);padding:2rem;font-size:.9rem;}
+.cart-footer{padding-top:1rem;}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;color:var(--gold-light);font-size:1rem;margin-bottom:.8rem;}
+.checkout-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold),#8B6914);border:none;border-radius:14px;font-family:'Cairo',sans-serif;font-size:.95rem;font-weight:700;color:var(--bg);cursor:none;transition:all .3s;}
+.checkout-btn:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold));}
+
+/* CHECKOUT */
+.checkout-section{background:var(--bg);display:none;padding:5rem 1.5rem;}
+.checkout-section.on{display:block;}
+.checkout-box{background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:2.2rem;max-width:580px;margin:1.5rem auto 0;}
+.ord-summary{background:var(--bg3);border-radius:12px;padding:1.1rem;margin-bottom:1.4rem;}
+.ord-row{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:.35rem;}
+.ord-total-row{display:flex;justify-content:space-between;font-weight:700;color:var(--gold-light);font-size:.95rem;border-top:1px solid var(--border);padding-top:.6rem;margin-top:.4rem;}
+.f-group{margin-bottom:1.3rem;}
+.f-label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;letter-spacing:1px;}
+.f-input{width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:11px;background:var(--bg3);color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;outline:none;transition:border-color .3s;direction:rtl;}
+.f-input:focus{border-color:var(--gold);}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.pay-opt{border:1px solid var(--border);border-radius:11px;padding:13px;text-align:center;cursor:none;transition:all .3s;font-size:.85rem;color:var(--muted);background:var(--bg3);}
+.pay-opt:hover{border-color:var(--gold);color:var(--gold);}
+.pay-opt.sel{border-color:var(--gold);background:rgba(200,169,110,.12);color:var(--gold);font-weight:600;}
+.submit-btn{width:100%;padding:16px;margin-top:.5rem;background:linear-gradient(135deg,var(--gold),#8B6914);border:none;border-radius:14px;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;color:var(--bg);cursor:none;transition:all .3s;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,169,110,.45);}
+.success-box{display:none;text-align:center;padding:3rem 1rem;}
+.success-box.on{display:block;}
+.suc-icon{font-size:4rem;margin-bottom:1rem;}
+.suc-title{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold);margin-bottom:.5rem;}
+.suc-sub{color:var(--muted);font-size:.9rem;line-height:1.7;}
+
+footer{background:var(--bg2);border-top:1px solid var(--border);text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.82rem;}
+.brand{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.1rem;}
+
+.fi{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div id="cursor">
+  <svg viewBox="0 0 22 32" fill="none">
+    <path d="M11 3C11 3 4 10 4 17C4 21 7.1 24 11 24C14.9 24 18 21 18 17C18 10 11 3 11 3Z" fill="#E8613A" opacity=".95"/>
+    <path d="M11 10C11 10 7.5 14 7.5 17C7.5 19.2 9.1 21 11 21C12.9 21 14.5 19.2 14.5 17C14.5 14 11 10 11 10Z" fill="#FFD060"/>
+    <ellipse cx="11" cy="28" rx="4" ry="2" fill="#6B4A1A" opacity=".3"/>
+  </svg>
+</div>
+
+<button id="lang-btn" onclick="toggleLang()">EN</button>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="sparks" id="sparks"></div>
+  <span class="big-candle">🕯️</span>
+  <h1 class="hero-title" id="h-title">لـهـيـب</h1>
+  <p class="hero-en" id="h-sub">LAHIB • CANDLES • مصر</p>
+  <div class="hero-line"></div>
+  <p class="hero-desc" id="h-desc">حيث تحكي كل شمعة قصة من الدفء والجمال — اختر من مجموعتنا الفاخرة أو صمم شمعتك الخاصة بيدينا</p>
+  <div class="hero-btns">
+    <button class="btn-primary" id="btn-discover" onclick="document.getElementById('sec-ready').scrollIntoView({behavior:'smooth'})">اكتشف المجموعة</button>
+    <button class="btn-secondary" id="btn-design" onclick="document.getElementById('sec-builder').scrollIntoView({behavior:'smooth'})">صمم شمعتك</button>
+  </div>
+  <div class="scroll-arrow" id="h-scroll">▼ تمرر للأسفل</div>
+</section>
+
+<!-- CHOICES -->
+<div class="sec-wrap-mid">
+<div class="section">
+  <p class="sec-label fi" id="cl-label">ابدأ من هنا</p>
+  <h2 class="sec-title fi" id="cl-title">اختر تجربتك</h2>
+  <div class="gold-line fi"></div>
+  <div class="choices-grid">
+    <div class="choice-card fi" onclick="document.getElementById('sec-ready').scrollIntoView({behavior:'smooth'})">
+      <span class="ch-icon">🕯️</span>
+      <h3 class="ch-title" id="c1-title">شمع جاهز</h3>
+      <p class="ch-sub" id="c1-sub">Ready-Made Candles</p>
+      <p class="ch-desc" id="c1-desc">مجموعة مختارة بعناية من أجمل شموعنا بروائح فاخرة وتصاميم مميزة جاهزة للشحن فوراً</p>
+      <button class="ch-btn" id="c1-btn">اختر الآن ←</button>
+    </div>
+    <div class="choice-card fi" onclick="document.getElementById('sec-builder').scrollIntoView({behavior:'smooth'})">
+      <span class="ch-icon">✨</span>
+      <h3 class="ch-title" id="c2-title">اصنع شمعتك بنفسك</h3>
+      <p class="ch-sub" id="c2-sub">Design Your Own</p>
+      <p class="ch-desc" id="c2-desc">حدد نوع الكاب واللون والزينة ونصنعها لك يدوياً بالمواصفات التي تحلم بها</p>
+      <button class="ch-btn" id="c2-btn">ابدأ التصميم ←</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- READY CANDLES -->
+<div class="sec-wrap-dark" id="sec-ready">
+<div class="section">
+  <p class="sec-label fi" id="r-label">مجموعتنا</p>
+  <h2 class="sec-title fi" id="r-title">الشموع الجاهزة</h2>
+  <div class="gold-line fi"></div>
+  <p class="sec-sub fi" id="r-sub">كل شمعة مصنوعة يدوياً من شمع الصويا الطبيعي بروائح فاخرة مستوحاة من أجمل لحظات الحياة</p>
+  <div class="products-grid" id="products-grid"></div>
+</div>
+</div>
+
+<!-- BUILDER -->
+<div class="sec-wrap-mid" id="sec-builder">
+<div class="section">
+  <p class="sec-label" id="b-label">صمم بنفسك</p>
+  <h2 class="sec-title" id="b-title">اصنع شمعتك</h2>
+  <div class="gold-line"></div>
+  <p class="sec-sub" id="b-sub">اختر كل التفاصيل خطوة بخطوة وسنصنعها لك بأيدينا</p>
+  <div class="builder-progress" id="builder-progress"></div>
+
+  <div class="b-step active" id="bs-0">
+    <h3 class="b-step-title" id="st0-title">١. نوع الكاب 🏺</h3>
+    <p class="b-step-sub" id="st0-sub">اختر الوعاء الذي ستُصب فيه شمعتك</p>
+    <div class="opts-grid" id="cup-opts"></div>
+  </div>
+  <div class="b-step" id="bs-1">
+    <h3 class="b-step-title" id="st1-title">٢. لون الشمع 🎨</h3>
+    <p class="b-step-sub" id="st1-sub">اختر اللون المفضل لشمعتك</p>
+    <div class="colors-row" id="color-swatches"></div>
+    <div class="opts-grid" id="color-opts"></div>
+  </div>
+  <div class="b-step" id="bs-2">
+    <h3 class="b-step-title" id="st2-title">٣. الزينة والشكل ⭐</h3>
+    <p class="b-step-sub" id="st2-sub">أضف لمسة خاصة تميز شمعتك</p>
+    <div class="opts-grid" id="shape-opts"></div>
+  </div>
+  <div class="b-step" id="bs-3">
+    <h3 class="b-step-title" id="st3-title">٤. مراجعة الطلب ✨</h3>
+    <p class="b-step-sub" id="st3-sub">تأكد من اختياراتك قبل الإضافة للسلة</p>
+    <div class="summary-grid" id="summary-grid"></div>
+  </div>
+
+  <div class="b-nav">
+    <button class="btn-prev" id="btn-prev" style="display:none" onclick="prevStep()">→ السابق</button>
+    <button class="btn-next" id="btn-next" onclick="nextStep()">التالي ←</button>
+  </div>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout-section" id="sec-checkout">
+<div style="max-width:1080px;margin:0 auto;">
+  <p class="sec-label fi">إتمام الطلب</p>
+  <h2 class="sec-title fi" id="co-title">بياناتك</h2>
+  <div class="gold-line fi"></div>
+  <div class="checkout-box" id="checkout-box">
+    <div class="ord-summary">
+      <div id="ord-items"></div>
+      <div class="ord-total-row">
+        <span id="co-total-lbl">الإجمالي</span>
+        <span id="ord-total-val">0 جنيه</span>
+      </div>
+    </div>
+    <div class="f-group">
+      <label class="f-label" id="f-name-lbl">الاسم الكامل</label>
+      <input class="f-input" id="f-name" type="text" placeholder="اكتب اسمك هنا...">
+    </div>
+    <div class="f-group">
+      <label class="f-label" id="f-phone-lbl">رقم الهاتف</label>
+      <input class="f-input" id="f-phone" type="tel" placeholder="01xxxxxxxxx">
+    </div>
+    <div class="f-group">
+      <label class="f-label" id="f-addr-lbl">عنوان المنزل</label>
+      <input class="f-input" id="f-address" type="text" placeholder="المحافظة / المنطقة / الشارع / رقم المنزل">
+    </div>
+    <div class="f-group">
+      <label class="f-label" id="f-pay-lbl">طريقة الدفع</label>
+      <div class="pay-grid">
+        <div class="pay-opt sel" onclick="pickPay(this)" id="pay1">💵 كاش عند الاستلام</div>
+        <div class="pay-opt" onclick="pickPay(this)" id="pay2">📱 إنستاباي</div>
+      </div>
+    </div>
+    <button class="submit-btn" id="submit-btn" onclick="submitOrder()">🕯️ تأكيد الطلب</button>
+  </div>
+  <div class="success-box" id="success-box">
+    <div class="suc-icon">🎉</div>
+    <h3 class="suc-title" id="suc-title">تم استلام طلبك!</h3>
+    <p class="suc-sub" id="suc-sub">سنتواصل معك خلال 24 ساعة لتأكيد الطلب والموعد. شكراً لثقتك في لهيب 🕯️</p>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p class="brand">لـهـيـب — Lahib</p>
+  <p style="margin-top:.4rem;font-size:.75rem;">صُنع بـ ❤️ في مصر • 2025</p>
+</footer>
+
+<button id="cart-btn" onclick="toggleCart()">
+  🛒
+  <span id="cart-badge">0</span>
+</button>
+
+<div id="overlay" onclick="toggleCart()"></div>
+
+<div id="cart-panel">
+  <div class="cart-hd">
+    <span class="cart-ttl" id="cart-title">🛒 سلة التسوق</span>
+    <button class="close-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cart-list"></div>
+  <div id="cart-foot" style="display:none">
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span id="cart-total-lbl">الإجمالي</span>
+        <span id="cart-total-val">0 جنيه</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn" onclick="goCheckout()">المضي للدفع ←</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';});
+
+// SPARKS
+const sparksEl=document.getElementById('sparks');
+for(let i=0;i<35;i++){
+  const s=document.createElement('div');
+  const sz=1.5+Math.random()*3;
+  s.className='spark';
+  s.style.cssText=`left:${Math.random()*100}%;bottom:${5+Math.random()*35}%;width:${sz}px;height:${sz}px;background:#EDD9A3;--d:${3+Math.random()*5}s;--dl:${Math.random()*6}s;--dx:${(Math.random()-.5)*30}px;`;
+  sparksEl.appendChild(s);
+}
+
+// SCROLL OBSERVER
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+// LANGUAGE
+let lang='ar';
+const T={
+  ar:{
+    langBtn:'EN',
+    hTitle:'لـهـيـب',hSub:'LAHIB • CANDLES • مصر',hDesc:'حيث تحكي كل شمعة قصة من الدفء والجمال — اختر من مجموعتنا الفاخرة أو صمم شمعتك الخاصة بيدينا',
+    btnDiscover:'اكتشف المجموعة',btnDesign:'صمم شمعتك',hScroll:'▼ تمرر للأسفل',
+    clLabel:'ابدأ من هنا',clTitle:'اختر تجربتك',
+    c1Title:'شمع جاهز',c1Sub:'Ready-Made Candles',c1Desc:'مجموعة مختارة بعناية من أجمل شموعنا بروائح فاخرة وتصاميم مميزة جاهزة للشحن فوراً',c1Btn:'اختر الآن ←',
+    c2Title:'اصنع شمعتك بنفسك',c2Sub:'Design Your Own',c2Desc:'حدد نوع الكاب واللون والزينة ونصنعها لك يدوياً بالمواصفات التي تحلم بها',c2Btn:'ابدأ التصميم ←',
+    rLabel:'مجموعتنا',rTitle:'الشموع الجاهزة',rSub:'كل شمعة مصنوعة يدوياً من شمع الصويا الطبيعي بروائح فاخرة مستوحاة من أجمل لحظات الحياة',
+    bLabel:'صمم بنفسك',bTitle:'اصنع شمعتك',bSub:'اختر كل التفاصيل خطوة بخطوة وسنصنعها لك بأيدينا',
+    st0:'١. نوع الكاب 🏺',st0s:'اختر الوعاء الذي ستُصب فيه شمعتك',
+    st1:'٢. لون الشمع 🎨',st1s:'اختر اللون المفضل لشمعتك',
+    st2:'٣. الزينة والشكل ⭐',st2s:'أضف لمسة خاصة تميز شمعتك',
+    st3:'٤. مراجعة الطلب ✨',st3s:'تأكد من اختياراتك قبل الإضافة للسلة',
+    btnPrev:'→ السابق',btnNext:'التالي ←',
+    coTitle:'بياناتك',coTotalLbl:'الإجمالي',fNameLbl:'الاسم الكامل',fNamePh:'اكتب اسمك هنا...',fPhoneLbl:'رقم الهاتف',fPhonePh:'01xxxxxxxxx',fAddrLbl:'عنوان المنزل',fAddrPh:'المحافظة / المنطقة / الشارع / رقم المنزل',fPayLbl:'طريقة الدفع',pay1:'💵 كاش عند الاستلام',pay2:'📱 إنستاباي',submitBtn:'🕯️ تأكيد الطلب',
+    cartTitle:'🛒 سلة التسوق',cartTotalLbl:'الإجمالي',checkoutBtn:'المضي للدفع ←',cartEmpty:'🕯️ سلتك فارغة — أضف شموع رائعة!',
+    sucTitle:'تم استلام طلبك!',sucSub:'سنتواصل معك خلال 24 ساعة لتأكيد الطلب والموعد. شكراً لثقتك في لهيب 🕯️',
+    addBtn:'+ أضف',stepNames:['الكاب','اللون','الزينة','المراجعة'],
+    free:'مجاناً',cup:'نوع الكاب',cupPrice:'سعر الكاب',color:'اللون',colorAdd:'إضافة اللون',deco:'الزينة',decoAdd:'إضافة الزينة',total:'الإجمالي',customName:'شمعة مخصصة',addToCart:'✨ أضف للسلة',
+    alertCup:'اختر نوع الكاب أولاً',alertColor:'اختر اللون أولاً',alertShape:'اختر الزينة أولاً',alertFields:'من فضلك أكمل جميع البيانات'
+  },
+  en:{
+    langBtn:'عر',
+    hTitle:'LAHIB',hSub:'لهيب • Luxury Candles • Egypt',hDesc:'Where every candle tells a story of warmth & beauty — choose from our luxury collection or design your own candle handcrafted just for you',
+    btnDiscover:'Discover Collection',btnDesign:'Design Your Candle',hScroll:'▼ scroll down',
+    clLabel:'START HERE',clTitle:'Choose Your Experience',
+    c1Title:'Ready-Made Candles',c1Sub:'شمع جاهز',c1Desc:'A carefully curated collection of our finest candles with luxury scents and unique designs, ready to ship immediately',c1Btn:'Shop Now →',
+    c2Title:'Design Your Own',c2Sub:'اصنع شمعتك',c2Desc:'Choose cup type, wax color, and decoration — we handcraft it exactly to your specifications',c2Btn:'Start Designing →',
+    rLabel:'OUR COLLECTION',rTitle:'Ready-Made Candles',rSub:'Every candle is handcrafted from natural soy wax with luxury scents inspired by life\'s most beautiful moments',
+    bLabel:'CUSTOM ORDER',bTitle:'Build Your Candle',bSub:'Choose every detail step by step and we\'ll handcraft it just for you',
+    st0:'1. Cup Type 🏺',st0s:'Choose the vessel for your candle',
+    st1:'2. Wax Color 🎨',st1s:'Choose your preferred candle color',
+    st2:'3. Decoration & Shape ⭐',st2s:'Add a special touch to your candle',
+    st3:'4. Order Review ✨',st3s:'Confirm your selections before adding to cart',
+    btnPrev:'← Back',btnNext:'Next →',
+    coTitle:'Your Details',coTotalLbl:'Total',fNameLbl:'Full Name',fNamePh:'Enter your full name...',fPhoneLbl:'Phone Number',fPhonePh:'+20 1xxxxxxxxx',fAddrLbl:'Home Address',fAddrPh:'Governorate / Area / Street / Building No.',fPayLbl:'Payment Method',pay1:'💵 Cash on Delivery',pay2:'📱 InstaPay',submitBtn:'🕯️ Confirm Order',
+    cartTitle:'🛒 Shopping Cart',cartTotalLbl:'Total',checkoutBtn:'Proceed to Checkout →',cartEmpty:'🕯️ Your cart is empty — add some candles!',
+    sucTitle:'Order Received!',sucSub:'We\'ll contact you within 24 hours to confirm your order and delivery. Thank you for choosing Lahib 🕯️',
+    addBtn:'+ Add',stepNames:['Cup','Color','Deco','Review'],
+    free:'Free',cup:'Cup Type',cupPrice:'Cup Price',color:'Color',colorAdd:'Color Add-on',deco:'Decoration',decoAdd:'Deco Add-on',total:'Total',customName:'Custom Candle',addToCart:'✨ Add to Cart',
+    alertCup:'Please choose a cup type first',alertColor:'Please choose a color first',alertShape:'Please choose a decoration first',alertFields:'Please fill in all fields'
+  }
+};
+
+function applyLang(){
+  const t=T[lang];
+  const dir=lang==='ar'?'rtl':'ltr';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=dir;
+  document.getElementById('lang-btn').textContent=t.langBtn;
+  document.getElementById('h-title').textContent=t.hTitle;
+  document.getElementById('h-sub').textContent=t.hSub;
+  document.getElementById('h-desc').textContent=t.hDesc;
+  document.getElementById('btn-discover').textContent=t.btnDiscover;
+  document.getElementById('btn-design').textContent=t.btnDesign;
+  document.getElementById('h-scroll').textContent=t.hScroll;
+  document.getElementById('cl-label').textContent=t.clLabel;
+  document.getElementById('cl-title').textContent=t.clTitle;
+  document.getElementById('c1-title').textContent=t.c1Title;
+  document.getElementById('c1-sub').textContent=t.c1Sub;
+  document.getElementById('c1-desc').textContent=t.c1Desc;
+  document.getElementById('c1-btn').textContent=t.c1Btn;
+  document.getElementById('c2-title').textContent=t.c2Title;
+  document.getElementById('c2-sub').textContent=t.c2Sub;
+  document.getElementById('c2-desc').textContent=t.c2Desc;
+  document.getElementById('c2-btn').textContent=t.c2Btn;
+  document.getElementById('r-label').textContent=t.rLabel;
+  document.getElementById('r-title').textContent=t.rTitle;
+  document.getElementById('r-sub').textContent=t.rSub;
+  document.getElementById('b-label').textContent=t.bLabel;
+  document.getElementById('b-title').textContent=t.bTitle;
+  document.getElementById('b-sub').textContent=t.bSub;
+  document.getElementById('st0-title').textContent=t.st0;
+  document.getElementById('st0-sub').textContent=t.st0s;
+  document.getElementById('st1-title').textContent=t.st1;
+  document.getElementById('st1-sub').textContent=t.st1s;
+  document.getElementById('st2-title').textContent=t.st2;
+  document.getElementById('st2-sub').textContent=t.st2s;
+  document.getElementById('st3-title').textContent=t.st3;
+  document.getElementById('st3-sub').textContent=t.st3s;
+  document.getElementById('btn-prev').textContent=t.btnPrev;
+  document.getElementById('btn-next').textContent=t.btnNext;
+  document.getElementById('co-title').textContent=t.coTitle;
+  document.getElementById('co-total-lbl').textContent=t.coTotalLbl;
+  document.getElementById('f-name-lbl').textContent=t.fNameLbl;
+  document.getElementById('f-name').placeholder=t.fNamePh;
+  document.getElementById('f-phone-lbl').textContent=t.fPhoneLbl;
+  document.getElementById('f-phone').placeholder=t.fPhonePh;
+  document.getElementById('f-addr-lbl').textContent=t.fAddrLbl;
+  document.getElementById('f-address').placeholder=t.fAddrPh;
+  document.getElementById('f-pay-lbl').textContent=t.fPayLbl;
+  document.getElementById('pay1').textContent=t.pay1;
+  document.getElementById('pay2').textContent=t.pay2;
+  document.getElementById('submit-btn').textContent=t.submitBtn;
+  document.getElementById('cart-title').textContent=t.cartTitle;
+  document.getElementById('cart-total-lbl').textContent=t.cartTotalLbl;
+  document.getElementById('checkout-btn').textContent=t.checkoutBtn;
+  document.getElementById('suc-title').textContent=t.sucTitle;
+  document.getElementById('suc-sub').textContent=t.sucSub;
+  // Re-render dynamic parts
+  renderProducts();renderBuilderProgress();renderCups();renderColors();renderShapes();renderCartUI();
+}
+function toggleLang(){lang=lang==='ar'?'en':'ar';applyLang();}
+
+// DATA
+const products=[
+  {id:'p1',ar:'شمعة العنبر الملكي',en:'Royal Amber Candle',dar:'رائحة عنبر دافئة مع لمسة خشب الصندل الفاخر',den:'Warm amber with a touch of luxurious sandalwood',price:120,
+   img:'https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=500&q=80'},
+  {id:'p2',ar:'شمعة الورد الأبيض',en:'White Rose Candle',dar:'نقاء وأناقة مستوحاة من حدائق الورود الفرنسية',den:'Purity and elegance inspired by French rose gardens',price:95,
+   img:'https://images.unsplash.com/photo-1603905731-1f7e3e4de6b7?w=500&q=80'},
+  {id:'p3',ar:'شمعة العود الشرقي',en:'Oriental Oud Candle',dar:'رائحة شرقية أصيلة تملأ المكان بالدفء والهدوء',den:'Authentic oriental fragrance that fills any room with warmth',price:150,
+   img:'https://images.unsplash.com/photo-1608181831718-c9e5cd4c6f4c?w=500&q=80'},
+  {id:'p4',ar:'شمعة لافندر الليل',en:'Night Lavender Candle',dar:'مهدئة ومريحة مثالية لجلسات الاسترخاء والتأمل',den:'Calming and soothing, perfect for relaxation and meditation',price:85,
+   img:'https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=500&q=80'},
+  {id:'p5',ar:'شمعة الفانيليا الدافئة',en:'Warm Vanilla Candle',dar:'حلاوة الفانيليا الحقيقية مع نفحة القرفة المبهجة',den:'Real vanilla sweetness with a delightful hint of cinnamon',price:80,
+   img:'https://images.unsplash.com/photo-1571942676516-bcab84649e44?w=500&q=80'},
+  {id:'p6',ar:'شمعة الياسمين الفاخرة',en:'Luxury Jasmine Candle',dar:'رائحة ياسمين طبيعية تحمل عبق الليالي الجميلة',den:'Natural jasmine fragrance carrying the scent of beautiful nights',price:110,
+   img:'https://images.unsplash.com/photo-1616046229478-9e38e6ce8c84?w=500&q=80'}
+];
+const cups=[
+  {id:'c1',ar:'زجاج شفاف',en:'Clear Glass',price:40,img:'https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'},
+  {id:'c2',ar:'زجاج كهرماني',en:'Amber Glass',price:55,img:'https://images.unsplash.com/photo-1608181831718-c9e5cd4c6f4c?w=400&q=80'},
+  {id:'c3',ar:'سيراميك أبيض',en:'White Ceramic',price:65,img:'https://images.unsplash.com/photo-1616046229478-9e38e6ce8c84?w=400&q=80'},
+  {id:'c4',ar:'علبة قصدير',en:'Tin Can',price:35,img:'https://images.unsplash.com/photo-1571942676516-bcab84649e44?w=400&q=80'},
+];
+const colors=[
+  {id:'cl1',ar:'أبيض ناصع',en:'Pure White',hex:'#F0EDE6',price:0,img:'https://images.unsplash.com/photo-1603905731-1f7e3e4de6b7?w=400&q=80'},
+  {id:'cl2',ar:'وردي هادئ',en:'Blush Pink',hex:'#F4AABE',price:10,img:'https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=400&q=80'},
+  {id:'cl3',ar:'ذهبي بيج',en:'Golden Beige',hex:'#D4A96A',price:10,img:'https://images.unsplash.com/photo-1571942676516-bcab84649e44?w=400&q=80'},
+  {id:'cl4',ar:'أخضر سيج',en:'Sage Green',hex:'#8DB49B',price:10,img:'https://images.unsplash.com/photo-1616046229478-9e38e6ce8c84?w=400&q=80'},
+  {id:'cl5',ar:'أسود فاخر',en:'Luxury Black',hex:'#2C2018',price:15,img:'https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'},
+  {id:'cl6',ar:'أزرق سماوي',en:'Sky Blue',hex:'#87B5CE',price:10,img:'https://images.unsplash.com/photo-1608181831718-c9e5cd4c6f4c?w=400&q=80'},
+];
+const shapes=[
+  {id:'sh1',ar:'قمر هلال',en:'Crescent Moon',price:25,img:'https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=400&q=80'},
+  {id:'sh2',ar:'نجوم ذهبية',en:'Gold Stars',price:20,img:'https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'},
+  {id:'sh3',ar:'ورود مجففة',en:'Dried Roses',price:30,img:'https://images.unsplash.com/photo-1603905731-1f7e3e4de6b7?w=400&q=80'},
+  {id:'sh4',ar:'بدون زينة',en:'Plain',price:0,img:'https://images.unsplash.com/photo-1571942676516-bcab84649e44?w=400&q=80'},
+];
+
+// PRODUCTS
+function renderProducts(){
+  const pg=document.getElementById('products-grid');
+  pg.innerHTML='';
+  products.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='p-card fi';
+    const nm=lang==='ar'?p.ar:p.en;
+    const ds=lang==='ar'?p.dar:p.den;
+    const subNm=lang==='ar'?p.en:p.ar;
+    d.innerHTML=`
+    <div class="p-img-wrap">
+      <img class="p-img" src="${p.img}" alt="${nm}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=500&q=80'">
+    </div>
+    <div class="p-body">
+      <div class="p-name">${nm}</div>
+      <div class="p-name-en">${subNm}</div>
+      <div class="p-desc">${ds}</div>
+      <div class="p-foot">
+        <span class="p-price">${p.price} جنيه</span>
+        <button class="add-btn" onclick="addToCart('${p.id}','${nm}',${p.price},'${p.img}')">${T[lang].addBtn}</button>
+      </div>
+    </div>`;
+    pg.appendChild(d);
+    obs.observe(d);
+  });
+}
+
+// BUILDER
+let step=0;
+const sel={cup:null,color:null,shape:null};
+
+function renderBuilderProgress(){
+  const el=document.getElementById('builder-progress');
+  el.innerHTML='';
+  const names=T[lang].stepNames;
+  for(let i=0;i<4;i++){
+    if(i>0){const sep=document.createElement('div');sep.className='bp-sep';el.appendChild(sep);}
+    const dot=document.createElement('div');
+    dot.className='bp-dot'+(i<step?' done':i===step?' active':'');
+    dot.textContent=i<step?'✓':(i+1);
+    const lbl=document.createElement('span');
+    lbl.className='bp-lbl'+(i===step?' active':'');
+    lbl.textContent=names[i];
+    el.appendChild(dot);el.appendChild(lbl);
+  }
+}
+
+function renderCups(){
+  const el=document.getElementById('cup-opts');el.innerHTML='';
+  cups.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='opt-card'+(sel.cup?.id===c.id?' sel':'');
+    d.onclick=()=>{sel.cup=c;renderCups();};
+    const free=T[lang].free;
+    d.innerHTML=`<img class="opt-img" src="${c.img}" alt="${c.ar}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'"><div class="opt-name">${lang==='ar'?c.ar:c.en}</div><div class="opt-price">+${c.price} جنيه</div>`;
+    el.appendChild(d);
+  });
+}
+
+function renderColors(){
+  const sw=document.getElementById('color-swatches');
+  const gr=document.getElementById('color-opts');
+  sw.innerHTML='';gr.innerHTML='';
+  colors.forEach(c=>{
+    const s=document.createElement('div');
+    s.className='c-swatch'+(sel.color?.id===c.id?' sel':'');
+    s.style.background=c.hex;
+    s.setAttribute('data-lbl',lang==='ar'?c.ar:c.en);
+    s.onclick=()=>{sel.color=c;renderColors();};
+    sw.appendChild(s);
+    const d=document.createElement('div');
+    d.className='opt-card'+(sel.color?.id===c.id?' sel':'');
+    d.onclick=()=>{sel.color=c;renderColors();};
+    const free=T[lang].free;
+    d.innerHTML=`<img class="opt-img" src="${c.img}" alt="${c.ar}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'"><div class="opt-name">${lang==='ar'?c.ar:c.en}</div><div class="opt-price">${c.price?'+'+c.price+' جنيه':free}</div>`;
+    gr.appendChild(d);
+  });
+}
+
+function renderShapes(){
+  const el=document.getElementById('shape-opts');el.innerHTML='';
+  shapes.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='opt-card'+(sel.shape?.id===s.id?' sel':'');
+    d.onclick=()=>{sel.shape=s;renderShapes();};
+    const free=T[lang].free;
+    d.innerHTML=`<img class="opt-img" src="${s.img}" alt="${s.ar}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'"><div class="opt-name">${lang==='ar'?s.ar:s.en}</div><div class="opt-price">${s.price?'+'+s.price+' جنيه':free}</div>`;
+    el.appendChild(d);
+  });
+}
+
+function calcCustom(){return(sel.cup?.price||0)+(sel.color?.price||0)+(sel.shape?.price||0);}
+
+function renderSummary(){
+  const total=calcCustom();
+  const t=T[lang];
+  const cn=lang==='ar'?sel.cup?.ar:sel.cup?.en;
+  const cln=lang==='ar'?sel.color?.ar:sel.color?.en;
+  const shn=lang==='ar'?sel.shape?.ar:sel.shape?.en;
+  document.getElementById('summary-grid').innerHTML=`
+  <div>
+    <div class="price-box">
+      <div class="pr"><span>${t.cup}</span><span>${cn||'—'}</span></div>
+      <div class="pr"><span>${t.cupPrice}</span><span>${sel.cup?.price||0} جنيه</span></div>
+      <div class="pr"><span>${t.color}</span><span>${cln||'—'}</span></div>
+      <div class="pr"><span>${t.colorAdd}</span><span>${sel.color?.price||0} جنيه</span></div>
+      <div class="pr"><span>${t.deco}</span><span>${shn||'—'}</span></div>
+      <div class="pr"><span>${t.decoAdd}</span><span>${sel.shape?.price||0} جنيه</span></div>
+      <div class="pr total"><span>${t.total}</span><span>${total} جنيه</span></div>
+    </div>
+    <button class="btn-add-cart" onclick="addCustomToCart()">${t.addToCart}</button>
+  </div>
+  <div class="preview-box">
+    <img class="prev-img" src="${sel.cup?.img||''}" alt="preview" onerror="this.src='https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=400&q=80'">
+    <p style="color:var(--gold-light);font-size:.82rem;">${t.customName}</p>
+    <div class="prev-color" style="background:${sel.color?.hex||'#ccc'};"></div>
+    <p style="color:var(--muted);font-size:.75rem;">${shn||''}</p>
+    <p style="color:var(--gold);font-size:1rem;font-weight:700;margin-top:.6rem;">${total} جنيه</p>
+  </div>`;
+}
+
+function nextStep(){
+  const t=T[lang];
+  if(step===0&&!sel.cup){alert(t.alertCup);return;}
+  if(step===1&&!sel.color){alert(t.alertColor);return;}
+  if(step===2&&!sel.shape){alert(t.alertShape);return;}
+  if(step<3){
+    document.getElementById(`bs-${step}`).classList.remove('active');
+    step++;
+    document.getElementById(`bs-${step}`).classList.add('active');
+    if(step===3)renderSummary();
+    document.getElementById('btn-prev').style.display=step>0?'inline-block':'none';
+    document.getElementById('btn-next').style.display=step===3?'none':'inline-block';
+    renderBuilderProgress();
+  }
+}
+function prevStep(){
+  if(step>0){
+    document.getElementById(`bs-${step}`).classList.remove('active');
+    step--;
+    document.getElementById(`bs-${step}`).classList.add('active');
+    document.getElementById('btn-prev').style.display=step>0?'inline-block':'none';
+    document.getElementById('btn-next').style.display='inline-block';
+    renderBuilderProgress();
+  }
+}
+function addCustomToCart(){
+  const total=calcCustom();
+  const t=T[lang];
+  const name=lang==='ar'?`شمعة مخصصة • ${sel.cup?.ar} • ${sel.color?.ar}`:`Custom Candle • ${sel.cup?.en} • ${sel.color?.en}`;
+  addToCart('custom_'+Date.now(),name,total,sel.cup?.img||'');
+  step=0;sel.cup=null;sel.color=null;sel.shape=null;
+  document.querySelectorAll('.b-step').forEach((el,i)=>el.classList.toggle('active',i===0));
+  document.getElementById('btn-prev').style.display='none';
+  document.getElementById('btn-next').style.display='inline-block';
+  renderBuilderProgress();renderCups();
+}
+
+// CART
+let cart=[];
+function addToCart(id,name,price,img){
+  const ex=cart.find(i=>i.id===id);
+  if(ex){ex.qty=(ex.qty||1)+1;}
+  else{cart.push({id,name,price,img,qty:1});}
+  renderCartUI();
+  const p=document.getElementById('cart-panel');
+  const o=document.getElementById('overlay');
+  if(!p.classList.contains('open')){p.classList.add('open');o.classList.add('on');}
+}
+function removeFromCart(id){cart=cart.filter(i=>i.id!==id);renderCartUI();}
+function renderCartUI(){
+  const count=cart.reduce((a,i)=>a+(i.qty||1),0);
+  const total=cart.reduce((a,i)=>a+(i.price*(i.qty||1)),0);
+  const badge=document.getElementById('cart-badge');
+  badge.textContent=count;badge.style.display=count>0?'flex':'none';
+  document.getElementById('cart-total-val').textContent=total+' جنيه';
+  document.getElementById('cart-foot').style.display=cart.length>0?'block':'none';
+  const list=document.getElementById('cart-list');
+  if(!cart.length){list.innerHTML=`<div class="cart-empty-msg">${T[lang].cartEmpty}</div>`;return;}
+  list.innerHTML=cart.map(i=>`
+  <div class="ci-row">
+    <img class="ci-img" src="${i.img}" alt="${i.name}" onerror="this.src='https://images.unsplash.com/photo-1602523961358-f9f03dd8b2f4?w=100&q=80'">
+    <div class="ci-info">
+      <div class="ci-name">${i.name}</div>
+      <div class="ci-price">${i.price*(i.qty||1)} جنيه${i.qty>1?' (×'+i.qty+')':''}</div>
+    </div>
+    <button class="ci-rm" onclick="removeFromCart('${i.id}')">✕</button>
+  </div>`).join('');
+}
+function toggleCart(){
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('on');
+}
+function goCheckout(){
+  toggleCart();
+  const sec=document.getElementById('sec-checkout');
+  sec.classList.add('on');
+  sec.scrollIntoView({behavior:'smooth'});
+  const total=cart.reduce((a,i)=>a+(i.price*(i.qty||1)),0);
+  document.getElementById('ord-total-val').textContent=total+' جنيه';
+  document.getElementById('ord-items').innerHTML=cart.map(i=>`
+  <div class="ord-row"><span>${i.name}</span><span>${i.price*(i.qty||1)} جنيه</span></div>`).join('');
+}
+function pickPay(el){
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function submitOrder(){
+  const name=document.getElementById('f-name').value.trim();
+  const phone=document.getElementById('f-phone').value.trim();
+  const addr=document.getElementById('f-address').value.trim();
+  if(!name||!phone||!addr){alert(T[lang].alertFields);return;}
+  document.getElementById('checkout-box').style.display='none';
+  document.getElementById('success-box').classList.add('on');
+  cart=[];renderCartUI();
+}
+
+// INIT
+renderProducts();
+renderBuilderProgress();
+renderCups();
+renderColors();
+renderShapes();
+renderCartUI();
+</script>
+</body>
+</html>
